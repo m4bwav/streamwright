@@ -173,7 +173,9 @@ def make_config(music, root, port, ffmpeg=""):
              f"LogFile = {q(Path(root) / 'data' / 'navidrome.log')}",
              "# 127.0.0.1 = this PC only. The access command changes it for the home network.",
              "Address = '127.0.0.1'", f"Port = {int(port)}",
-             "TranscodingCacheSize = '5GB'", "ImageCacheSize = '1GB'", "EnableInsightsCollector = false"]
+             "TranscodingCacheSize = '5GB'", "ImageCacheSize = '1GB'", "EnableInsightsCollector = false",
+             "# Album folders are full of .m3u files; importing them buries the real playlists.",
+             "AutoImportPlaylists = false"]
     if ffmpeg:
         lines.append(f"FFmpegPath = {q(ffmpeg)}")
     return "\n".join(lines + ["", "[Scanner]", "Schedule = '@every 24h'", ""])
