@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 - 2026-12-28
+- access `--tailnet-direct`: opens the server to the owner's Tailscale devices without admin rights, by listening only on the PC's Tailscale address.
+- `status`, `library` and `playlist-import` follow the address in the config.
+
 ## 0.1.1 - 2026-12-28
 - setup: turns off Navidrome's automatic playlist import, which made one playlist per album `.m3u` file. Use `playlist-import` for the ones you want.
 
