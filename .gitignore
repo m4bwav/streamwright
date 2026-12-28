@@ -1,0 +1,6 @@
+__pycache__/
+login.txt
+*.db*
+navidrome.toml
+access.ps1
+access.log

@@ -1,0 +1,10 @@
+{
+  "name": "streamwright",
+  "version": "0.1.0",
+  "description": "Stream your own music collection from a Windows PC to your phone and home network, at home or away, with no cloud and no subscription. Installs and runs a private Navidrome server, keeps music apart from podcasts and lectures, opens it safely to the home network and Tailscale, and rebuilds old playlists.",
+  "author": {"name": "Mark Rogers"},
+  "license": "MIT",
+  "keywords": ["music", "streaming", "navidrome", "subsonic", "self-hosted", "windows", "tailscale", "playlists", "agent-skills"],
+  "skills": "./skills",
+  "repository": "https://github.com/m4bwav/streamwright"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "streamwright",
+  "owner": {"name": "Mark Rogers"},
+  "plugins": [{"name": "streamwright", "source": "./", "description": "Stream your own music from a Windows PC to your phone and home network with a private Navidrome server."}]
+}
