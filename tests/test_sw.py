@@ -27,7 +27,13 @@ def test_config_survives_odd_paths():
 
 
 def test_access_edit_matches_config():
-    assert "Address = '127.0.0.1'" in sw.make_config("m", "r", 1)
+    cfg = tomllib.loads(sw.with_address(sw.make_config("m", "r", 1), "100.64.0.9"))
+    assert cfg["Address"] == "100.64.0.9" and cfg["Port"] == 1
+    try:
+        sw.with_address("Port = 1", "0.0.0.0")
+    except ValueError:
+        return
+    raise AssertionError("a config without an Address line must be refused")
 
 
 def test_checksum():

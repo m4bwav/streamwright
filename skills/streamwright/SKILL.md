@@ -16,6 +16,8 @@ One private music server on the user's PC. `scripts/sw.py` (stdlib, Python 3.11+
 5. **Open it up.** `sw.py access --root R --home --tailscale-port 8446` prints what it would change; show the user, then add `--run`. Windows asks for permission on the PC's own screen, so say that before you run it. If the prompt is declined or times out, stop and tell the user; do not raise it again unasked.
    - `--home`: a firewall rule for this program only, private networks only, local devices only.
    - `--tailscale-port N`: an HTTPS address only the user's own Tailscale devices can open. First check `tailscale serve status` for a free port.
+   - `--tailnet-direct`, used alone: no admin rights and no prompt. The server listens only on the PC's Tailscale address (`http://`, inside Tailscale's encryption). Use it when nobody is at the PC to click Yes, or home speakers do not matter. It turns off home network access.
+   - Give the user only addresses that `status` reports as answering. One that waits on a prompt does not work yet.
    - Never use `tailscale funnel` or router port forwarding; both put the server on the public internet.
 6. **Check.** `sw.py status --root R` must say "answers" for each address before you tell the user it works.
 

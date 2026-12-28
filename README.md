@@ -13,7 +13,7 @@ Works with any agent that loads skills: Claude Code, Copilot, Codex, Cursor, Gem
 - **Keeps music separate.** It counts what is in each folder first, so podcasts and lectures stay out of your shuffle.
 - **Checks the download** against the SHA-256 that Navidrome publishes.
 - **Claims the admin account first**, before any other device can reach the server.
-- **Opens only what you ask for.** Home network access is one firewall rule for local devices. Away from home, it uses [Tailscale](https://tailscale.com/), so the server is never on the public internet. Both need one Windows permission prompt, and you see the exact script beforehand.
+- **Opens only what you ask for.** Home network access is one firewall rule for local devices. Away from home, it uses [Tailscale](https://tailscale.com/), so the server is never on the public internet. Both need one Windows permission prompt, and you see the exact script beforehand. For Tailscale alone, `access --tailnet-direct` needs no prompt.
 - **Rebuilds old playlists.** M3U files from a long-gone folder are matched again by artist, title and length.
 - **Never changes your music files.**
 

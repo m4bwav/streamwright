@@ -76,7 +76,16 @@ class Server:
 
     @property
     def base(self):
-        return f"http://127.0.0.1:{self.port}"
+        address = self.config().get("Address", "0.0.0.0")
+        return f"http://{'127.0.0.1' if address in ('0.0.0.0', '127.0.0.1') else address}:{self.port}"
+
+    def set_address(self, address):
+        """Change where the server listens, and restart it if that is a change."""
+        if self.config().get("Address") == address:
+            return
+        self.toml.write_text(with_address(self.toml.read_text(encoding="utf-8-sig"), address), encoding="utf-8")
+        stop(self)
+        start(self)
 
     @property
     def task(self):
@@ -179,6 +188,13 @@ def make_config(music, root, port, ffmpeg=""):
     if ffmpeg:
         lines.append(f"FFmpegPath = {q(ffmpeg)}")
     return "\n".join(lines + ["", "[Scanner]", "Schedule = '@every 24h'", ""])
+
+
+def with_address(toml_text, address):
+    new, count = re.subn(r"(?m)^Address\s*=.*$", f"Address = '{address}'", toml_text)
+    if count != 1:
+        raise ValueError("navidrome.toml needs exactly one Address line")
+    return new
 
 
 def checksum_for(text, name):
@@ -396,8 +412,10 @@ def cmd_status(a):
         return 1
     scan = srv.subsonic("getScanStatus")["scanStatus"]
     print(f"server: running, {scan.get('count', 0)} tracks" + (", scan in progress" if scan.get("scanning") else ""))
-    checks = [("this PC", srv.base)]
-    if srv.config().get("Address") != "127.0.0.1" and lan_address():
+    address = srv.config().get("Address", "0.0.0.0")
+    direct = address not in ("0.0.0.0", "127.0.0.1")
+    checks = [("Tailscale devices, and this PC" if direct else "this PC", srv.base)]
+    if address == "0.0.0.0" and lan_address():
         checks.append(("home network", f"http://{lan_address()}:{srv.port}"))
     if tailscale_exe():
         out = subprocess.run([tailscale_exe(), "serve", "status", "--json"], capture_output=True, text=True).stdout
@@ -421,6 +439,18 @@ def cmd_access(a):
     """One admin prompt for the firewall rule and, if asked, the Tailscale address."""
     srv = Server(a.root)
     srv.native("/api/library")  # signs in, so a server with no admin account is never opened
+    if a.tailnet_direct:
+        if a.home or a.tailscale_port:
+            die("--tailnet-direct is the no-admin alternative; use it alone")
+        found = subprocess.run([tailscale_exe(), "ip", "-4"], capture_output=True, text=True).stdout.split() if tailscale_exe() else []
+        if not found:
+            die("Tailscale is not installed or not connected")
+        print(f"The server will listen only on {found[0]}, which only your own Tailscale devices can reach.")
+        if a.run:
+            srv.set_address(found[0])
+        else:
+            print("Nothing changed. Add --run to apply it. No admin rights needed.")
+        return
     log = srv.root / "access.log"
     steps = []
     if a.home:
@@ -431,9 +461,9 @@ def cmd_access(a):
     if a.tailscale_port:
         if not tailscale_exe():
             die("Tailscale is not installed")
-        steps.append(f"& {ps_quote(tailscale_exe())} serve --bg --https={a.tailscale_port} {srv.base}; \"tailscale exit $LASTEXITCODE\"")
+        steps.append(f"& {ps_quote(tailscale_exe())} serve --bg --https={a.tailscale_port} http://127.0.0.1:{srv.port}; \"tailscale exit $LASTEXITCODE\"")
     if not steps:
-        die("choose --home, --tailscale-port N, or both")
+        die("choose --home, --tailscale-port N, both, or --tailnet-direct")
     script = "$ErrorActionPreference='Stop'\n& {\n  try {\n    " + "\n    ".join(steps) + \
              "\n  } catch { \"FAILED: $_\" }\n} *>&1 | Out-String | Set-Content -Encoding utf8 " + ps_quote(log) + "\n"
     print(script)
@@ -451,11 +481,10 @@ def cmd_access(a):
     print(result)
     if "FAILED" in result or re.search(r"tailscale exit [^0]", result):
         die("access step failed")
-    if a.home and srv.config().get("Address") == "127.0.0.1":
-        srv.toml.write_text(srv.toml.read_text(encoding="utf-8-sig").replace("Address = '127.0.0.1'", "Address = '0.0.0.0'"),
-                            encoding="utf-8")
-        stop(srv)
-        start(srv)
+    if a.home:
+        srv.set_address("0.0.0.0")
+    elif srv.config().get("Address") != "0.0.0.0":
+        srv.set_address("127.0.0.1")  # tailscale serve forwards to this address
 
 
 def cmd_playlist_import(a):
@@ -517,6 +546,7 @@ def main(argv=None):
     c = add("access", cmd_access, "open the server to the home network and Tailscale (prints the script unless --run)")
     c.add_argument("--home", action="store_true", help="devices on the home network")
     c.add_argument("--tailscale-port", type=int, help="HTTPS port on your tailnet, for example 8446")
+    c.add_argument("--tailnet-direct", action="store_true", help="Tailscale devices only, without admin rights (plain http inside Tailscale's encryption)")
     c.add_argument("--run", action="store_true")
     add("status", cmd_status, "is it running, how many tracks, which addresses answer")
     add("start", lambda a: start(Server(a.root)), "start the server")
