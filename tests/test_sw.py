@@ -22,6 +22,7 @@ def test_config_survives_odd_paths():
     assert cfg["MusicFolder"] == r"D:\Bob's Müsic"
     assert cfg["Port"] == 4600 and cfg["Address"] == "127.0.0.1"
     assert cfg["EnableInsightsCollector"] is False
+    assert cfg["AutoImportPlaylists"] is False
     assert cfg["Scanner"]["Schedule"] == "@every 24h"
 
 

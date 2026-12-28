@@ -10,6 +10,7 @@ Checked 2026-12-28 against Navidrome 0.66.0. Next check due 2027-01-28: Deezer m
 | Release 0.66.0 fixes nine security reports and says to back up the database before upgrading. | `install --upgrade` stops the server and copies the database first. |
 | Navidrome has no Chromecast, DLNA or UPnP output. Jukebox mode plays on the server's own sound card through mpv. | Casting is left to the phone app. |
 | When a phone app casts, the speaker fetches from the server itself. | Home network access is separate from Tailscale access. |
+| `AutoImportPlaylists` is on by default and imports every `.m3u` in the library. | Off; `playlist-import` adds chosen files. |
 | Usage reporting is on by default. | `EnableInsightsCollector = false`. |
 
 Not tested yet: casting to a real speaker, and the `access --run` step from end to end.
