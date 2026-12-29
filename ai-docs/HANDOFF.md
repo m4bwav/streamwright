@@ -1,9 +1,9 @@
 # Handoff
 
-0.1.2, 2026-12-28. The engine passed its offline tests and a full trial on a throwaway server (install, setup, library, status, playlist import, upgrade, stop).
+0.1.3, 2026-12-28. The engine passed its offline tests and a full trial on a throwaway server (install, setup, library, status, playlist import, upgrade, stop).
 
 Open:
-- `access --run` has not been run from end to end; only its printed script was reviewed.
+- `access --home --run` works end to end. There is no command yet to remove or move a Tailscale address; that takes `tailscale serve --https=PORT off` as admin.
 - `--tailnet-direct` after a reboot: if Tailscale connects later than the logon task runs, the server cannot bind. The task's three retries should cover it; not tested.
 - Casting to a real speaker is untested.
 - WPL playlists are not read, only M3U.

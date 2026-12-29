@@ -66,6 +66,16 @@ def test_score():
     assert sw.score(want, right) > sw.score(want, {**right, "duration": 400})
 
 
+def test_port_taken():
+    import socket
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        s.listen()
+        port = s.getsockname()[1]
+        assert sw.port_taken("127.0.0.1", port)
+    assert not sw.port_taken("127.0.0.1", port)
+
+
 def test_ps_quote():
     assert sw.ps_quote("it's; rm") == "'it''s; rm'"
 
