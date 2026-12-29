@@ -13,7 +13,7 @@ Checked 2026-12-28 against Navidrome 0.66.0. Next check due 2027-01-28: Deezer m
 | `AutoImportPlaylists` is on by default and imports every `.m3u` in the library. | Off; `playlist-import` adds chosen files. |
 | Usage reporting is on by default. | `EnableInsightsCollector = false`. |
 
-Not tested yet: casting to a real speaker, and the `access --run` step from end to end.
+Not tested yet: casting to a real speaker.
 
 ## Sources
 

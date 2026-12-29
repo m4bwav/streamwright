@@ -405,6 +405,17 @@ def tailscale_exe():
     return found if Path(found).is_file() else ""
 
 
+def port_taken(address, port):
+    """True when a program already listens on this address, or on all addresses."""
+    with socket.socket() as s:
+        s.setsockopt(socket.SOL_SOCKET, getattr(socket, "SO_EXCLUSIVEADDRUSE", socket.SO_REUSEADDR), 1)
+        try:
+            s.bind((address, port))
+        except OSError:
+            return True
+    return False
+
+
 def cmd_status(a):
     srv = Server(a.root)
     if not srv.ping():
@@ -461,6 +472,11 @@ def cmd_access(a):
     if a.tailscale_port:
         if not tailscale_exe():
             die("Tailscale is not installed")
+        found = subprocess.run([tailscale_exe(), "ip", "-4"], capture_output=True, text=True).stdout.split()
+        if not found:
+            die("Tailscale is not connected")
+        if port_taken(found[0], a.tailscale_port):
+            die(f"port {a.tailscale_port} is already in use on {found[0]}; pick another")
         steps.append(f"& {ps_quote(tailscale_exe())} serve --bg --https={a.tailscale_port} http://127.0.0.1:{srv.port}; \"tailscale exit $LASTEXITCODE\"")
     if not steps:
         die("choose --home, --tailscale-port N, both, or --tailnet-direct")
