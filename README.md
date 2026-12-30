@@ -26,6 +26,8 @@ Claude Code:
 /plugin install streamwright@streamwright
 ```
 
+Google Antigravity: `agy plugin install https://github.com/m4bwav/streamwright`.
+
 Other agents: copy `skills/streamwright` into the agent's skills folder.
 
 ## Use it without an agent
