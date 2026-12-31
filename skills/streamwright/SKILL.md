@@ -23,7 +23,7 @@ One private music server on the user's PC. `scripts/sw.py` (stdlib, Python 3.11+
 
 ## On the phone
 
-The web player works in any browser at the addresses `status` prints: albums, playlists, and shuffle. For background play and offline copies use an app; read [references/phone-apps.md](references/phone-apps.md) before you recommend one or explain casting.
+The web player works in any browser at the addresses `status` prints: albums, playlists, and shuffle. Firefox on Android stops after a song or two once the screen locks. For background play and offline copies use an app; read [references/phone-apps.md](references/phone-apps.md) before you recommend one or explain casting.
 
 ## Old playlists
 
@@ -39,6 +39,8 @@ The web player works in any browser at the addresses `status` prints: albums, pl
 | HTTP 429 | Navidrome allows 5 logins per 20 seconds. Wait |
 | Tracks vanish from the player | The drive is off. They come back at the next scan |
 | Phone works at home, not away | Tailscale is off on the phone, or `--tailscale-port` was never applied |
+| One song plays, then silence until the phone is unlocked | Firefox on Android (bug 1894494). Use Chrome or an app; no server setting changes it |
+| Tapping a song plays only that one | The Songs list queues one song. Start from an album or playlist, or use Shuffle All |
 | PC asleep | Nothing streams. Ask before changing sleep settings |
 
 Research and sources: `RESEARCH.md` at the repo root. Lessons: `LEARNINGS.md`.

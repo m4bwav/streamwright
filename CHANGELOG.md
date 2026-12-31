@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4 - 2026-12-31
+- Phone advice: Firefox for Android can stop between songs while the device is locked (Mozilla bug 1894494), and how to recognise it in the server log. Use Chrome or an app.
+- Trouble table: the web player's Songs list queues only the tapped song (Navidrome 0.66.0, `ui/src/song/SongList.jsx`).
+
 ## 0.1.3 - 2026-12-28
 - access `--tailscale-port`: refuses a port that another program already uses on the Tailscale address. `tailscale serve` accepts it without a warning and the address then fails with a TLS error.
 

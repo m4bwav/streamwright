@@ -9,6 +9,10 @@ Checked 2026-12-28 on each project's own pages. Any Subsonic-compatible app work
 
 The F-Droid and IzzyOnDroid builds of Tempus (`app-degoogled`) have no Chromecast.
 
+## The web player on a phone
+
+Checked 2026-12-31. In Firefox for Android the next song may not start while the device is locked; it starts when the screen is unlocked. Mozilla reproduced it on a Pixel and a Galaxy S24 and the bug is open: https://bugzilla.mozilla.org/show_bug.cgi?id=1894494. The reporter does not see it in Chrome or Firefox Focus. In `navidrome.log` it shows as "Streaming file" lines whose gaps are longer than the songs.
+
 ## Two addresses
 
 Both apps take a home and an away address. In Tempus, put the home network address in **Local URL** and the Tailscale address in the main (public) URL. It uses the local one when it answers.
