@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5 - 2027-01-02
+- Phone advice: how to install Tempus and what each field of its server editor takes (Tempus 4.35.0, `USAGE.md`).
+- Phone advice: a share's page plays in a browser with no login (Navidrome 0.66.0), for a phone that does not have the password yet.
+- Trouble table: what to do when the user cannot open `login.txt` from where they are.
+
 ## 0.1.4 - 2026-12-31
 - Phone advice: Firefox for Android can stop between songs while the device is locked (Mozilla bug 1894494), and how to recognise it in the server log. Use Chrome or an app.
 - Trouble table: the web player's Songs list queues only the tapped song (Navidrome 0.66.0, `ui/src/song/SongList.jsx`).

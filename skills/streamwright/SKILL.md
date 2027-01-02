@@ -41,6 +41,7 @@ The web player works in any browser at the addresses `status` prints: albums, pl
 | Phone works at home, not away | Tailscale is off on the phone, or `--tailscale-port` was never applied |
 | One song plays, then silence until the phone is unlocked | Firefox on Android (bug 1894494). Use Chrome or an app; no server setting changes it |
 | Tapping a song plays only that one | The Songs list queues one song. Start from an album or playlist, or use Shuffle All |
+| The user cannot open `login.txt` from where they are | Ask which device and which channel they want; Tailscale device names do not say whose phone it is. A share page plays with no login meanwhile ([phone-apps.md](references/phone-apps.md)) |
 | PC asleep | Nothing streams. Ask before changing sleep settings |
 
 Research and sources: `RESEARCH.md` at the repo root. Lessons: `LEARNINGS.md`.
